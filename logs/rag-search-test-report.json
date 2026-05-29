@@ -1,0 +1,45 @@
+{
+  "testedAt": "2026-05-22T14:06:30.591Z",
+  "totalQueries": 5,
+  "successfulQueries": 0,
+  "failedQueries": 5,
+  "totalLatencyMs": 1519089,
+  "avgLatencyMs": 303818,
+  "testResults": [
+    {
+      "name": "spatial frequency deepfake",
+      "query": "spatial frequency deepfake",
+      "success": false,
+      "error": "fetch failed",
+      "latencyMs": 303759
+    },
+    {
+      "name": "wavelet face forgery detection",
+      "query": "wavelet face forgery detection",
+      "success": false,
+      "error": "fetch failed",
+      "latencyMs": 303792
+    },
+    {
+      "name": "temporal lip-sync deepfake",
+      "query": "temporal lip-sync deepfake",
+      "success": false,
+      "error": "fetch failed",
+      "latencyMs": 303737
+    },
+    {
+      "name": "cross-dataset generalization deepfake",
+      "query": "cross-dataset generalization deepfake",
+      "success": false,
+      "error": "fetch failed",
+      "latencyMs": 303976
+    },
+    {
+      "name": "ablation dataset robustness",
+      "query": "ablation dataset robustness",
+      "success": false,
+      "error": "fetch failed",
+      "latencyMs": 303822
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "testedAt": "2026-05-22T14:05:59.974Z",
+  "totalQueries": 5,
+  "successfulQueries": 5,
+  "failedQueries": 0,
+  "totalLatencyMs": 109243,
+  "avgLatencyMs": 21849,
+  "testResults": [
+    {
+      "name": "空间域频域融合",
+      "query": "哪些论文做了空间域和频域融合？",
+      "success": true,
+      "latencyMs": 19314,
+      "fallbackType": "none",
+      "model": "qwen-plus",
+      "matchedCount": 8,
+      "answerPreview": "基于检索到的论文片段，共有四篇论文明确开展了空间域与频域融合的研究：P005提出三支路网络，分别处理空间域、频率域（DCT）及二者联合特征；P016构建双域卷积网络SpecXNet，联合建模空间图像与对应的2D FFT频谱特征；P033提出空间-频率特征集成（SFFI）框架，强调需同时分析空间结构与频域细微伪造线索；P038设计了伪造感知引导的空间–频率特征融合机制，通过改进的Swin Transformer提取空间特征，Haar小波变换提取频率特征，并引入跨域注意力与空间门控实现动态融合。这些工作均将空间域与频域视为互补信息源，通过不同融合策略提升伪造检测鲁棒性。",
+      "keyFindings": [
+        "发现 1：P005、P016、P033 和 P038 四篇论文均在方法设计中明确融合空间域与频域信息，属于空间-频域联合建模范畴。",
+        "发现 2：频域表征方式多样，包括 DCT（P005、P038）、2D FFT（P016）、Haar 小波（P038）和 Curvelet 变换（P003，但该文未明确提及空间域融合，故不计入）。",
+        "发现 3：融合机制涵盖多分支架构（P005）、双域并行网络（P016）、特征级集成（P033）以及注意力引导的动态融合（P038）。"
+      ],
+      "evidencePaperIds": [
+        "P005",
+        "P016",
+        "P033",
+        "P038",
+        "P003",
+        "P003",
+        "P038",
+        "P004"
+      ],
+      "evidenceSections": [
+        "spatialFrequency",
+        "method",
+        "dataset"
+      ],
+      "limitations": "当前证据主要来自摘要和章节片段，仍需阅读全文确认具体实验设置。",
+      "suggestedFollowUpQuestions": [
+        "哪些论文做了跨数据集泛化实验？",
+        "这些方法是否包含消融实验？"
+      ]
+    },
+    {
+      "name": "频域检测 wavelet fourier dct curvelet",
+      "query": "哪些论文使用 wavelet、fourier、dct 或 curvelet 进行频域检测？",
+      "success": true,
+      "latencyMs": 21795,
+      "fallbackType": "none",
+      "model": "qwen-plus",
+      "matchedCount": 8,
+      "answerPreview": "基于检索到的论文片段，共有三类频域变换方法被明确用于深伪检测：curvelet、DCT 和 FFT（Fourier）。P003 明确采用 curvelet 变换（FDCT），通过多尺度、多角度划分频率域以提取方向性频域特征，并将其融入深度学习框架中提升压缩鲁棒性（P003-spatialFrequency）。P038 提到使用 DCT 和 FFT 进行频域建模，并特别指出 Haar wavelet 也被用于空间–频率特征融合（P038-spatialFrequency, P038-dataset）。P016 则直接利用 2D Fast Fourier Transform（FFT）分析生成图像的频域签名，发现不同生成模型在傅里叶域呈现独特结构模式（P016-spatialFrequency）。值得注意的是，虽然 DCT 和 FFT 被多次提及，但未见明确使用 discrete cosine transform（DCT）或 Fourier 的完整方法学描述；curvelet 是唯一被详细说明实现细节（如 FDCT、多尺度方向分解）的变换；wavelet 仅以 Haar wavelet 形式...",
+      "keyFindings": [
+        "P003 使用 curvelet 变换（FDCT）进行方向性频域特征增强，强调其多尺度、多角度频率分解能力（P003-spatialFrequency）。",
+        "P038 明确采用 DCT、FFT 和 Haar wavelet 进行频域建模，并将 Haar wavelet 用于空间–频率特征融合（P038-spatialFrequency, P038-dataset）。",
+        "P016 利用 2D FFT 分析生成图像的频域签名，识别不同生成模型（如 StyleGAN、EG3D）在傅里叶域的独特结构模式（P016-spatialFrequency）。"
+      ],
+      "evidencePaperIds": [
+        "P003",
+        "P003",
+        "P003",
+        "P003",
+        "P005",
+        "P038",
+        "P038",
+        "P016"
+      ],
+      "evidenceSections": [
+        "generalization",
+        "method",
+        "spatialFrequency",
+        "abstract",
+        "dataset"
+      ],
+      "limitations": "当前证据未说明 DCT 或 Fourier 的具体实现方式（如块大小、量化表、是否结合注意力等），也未提供 curvelet 或 wavelet 的消融实验结果；未见 evidence 提及 discrete cosine transform（DCT）的独立应用细节。",
+      "suggestedFollowUpQuestions": [
+        "哪些论文对 curvelet 或 Haar wavelet 做了消融实验？",
+        "P038 中 DCT 和 FFT 是否在相同实验设置下对比评估？",
+        "是否存在论文同时使用多种频域变换（如 curvelet + DCT）？"
+      ]
+    },
+    {
+      "name": "temporal lip-sync deepfake",
+      "query": "哪些论文关注 temporal 或 lip-sync deepfake？",
+      "success": true,
+      "latencyMs": 25681,
+      "fallbackType": "none",
+      "model": "qwen-plus",
+      "matchedCount": 8,
+      "answerPreview": "基于检索到的论文片段，P046 和 P026 两篇论文明确聚焦于 temporal 或 lip-sync deepfake 的检测。P046（Lips Are Lying）核心关注音频-视觉模态间的时序不一致性，通过建模唇动与对应频谱在时间维度上的错位（如高频率谱提前亮起但人物未开口），提出 LipFD 框架以捕捉此类 temporal inconsistency（P046-method, P046-spatialFrequency, P046-generalization）。P026（Detecting Lip-Syncing Deepfakes）则采用 Vision Temporal Transformer 架构，专门分析口型运动在帧序列中的异常（如嘴形、牙齿、舌头等随时间演化的不一致），强调 temporal dynamics 建模（P026-abstract, P026-method, P026-experiment）。两篇均将 lip-sync deepfake 视为一类具有强 temporal 特征挑战性的 deepfake 子类，并分别构建了专用数据集（如 LipSync...",
+      "keyFindings": [
+        "P046 提出通过音频-视觉跨模态时序对齐分析检测 lip-sync deepfake，重点识别唇动与语音频谱在时间演化上的矛盾（P046-method, P046-spatialFrequency）。",
+        "P026 设计基于 Vision Temporal Transformer 的模型，利用多头注意力机制建模口部区域在连续帧间的动态不一致性（P026-method, P026-abstract）。",
+        "两篇论文均构建或依托面向 lip-sync 的专用数据集（如 LipSyncTIMIT、LRS3-TED、FaceForensics++），并强调 temporal 维度（而非仅空间伪影）是检测关键（P026-experiment, P046-dataset）。"
+      ],
+      "evidencePaperIds": [
+        "P046",
+        "P046",
+        "P046",
+        "P026",
+        "P026",
+        "P026",
+        "P046",
+        "P026"
+      ],
+      "evidenceSections": [
+        "method",
+        "spatialFrequency",
+        "generalization",
+        "abstract",
+        "experiment",
+        "dataset",
+        "ablation"
+      ],
+      "limitations": "当前证据未提供两篇论文的具体 temporal 模块结构细节（如是否使用 RNN、3D-CNN 或时序注意力机制）、量化指标（如 AUC、ACC）或跨数据集泛化结果；P046-dataset 和 P026-experiment 提及的数据集名称未附带规模或构成说明。",
+      "suggestedFollowUpQuestions": [
+        "哪些论文做了跨数据集泛化实验？",
+        "这些方法是否包含消融实验？"
+      ]
+    },
+    {
+      "name": "跨数据集泛化鲁棒性",
+      "query": "哪些论文做了跨数据集泛化或鲁棒性实验？",
+      "success": true,
+      "latencyMs": 21218,
+      "fallbackType": "none",
+      "model": "qwen-plus",
+      "matchedCount": 8,
+      "answerPreview": "基于检索到的论文片段，P003、P006、P007、P001 和 P015 明确开展了跨数据集泛化或鲁棒性实验。P003 在 generalization 小节中明确提及 'cross-dataset' 关键词，并结合对抗训练与压缩鲁棒性设计提升泛化能力；P006 在 generalization 部分强调 'zero-shot generalization'，并在 NTIRE 2026 Robust Deepfake Detection Challenge 中验证了其鲁棒性表现；P007 在 generalization 和 spatialFrequency 两处均标注 'cross-dataset'，且通过 3D CNN 检测时序伪影以增强跨域稳定性；P001 在 generalization 小节指出 FakeRadar 和 DeepShield 利用 CLIP 进行对比学习与异常检测以提升泛化；P015 同样在 generalization 部分聚焦 cross-dataset 设置，采用参数高效微调（PEFT）和球面度量学习增强 FaceForensics 等多数据集上的泛化...",
+      "keyFindings": [
+        "P003 和 P007 均在关键词与章节内容中明确标注 'cross-dataset'，并分别结合曲线波特征增强与 3D CNN 时序建模提升跨数据集鲁棒性（P003-generalization；P007-spatialFrequency & generalization）。",
+        "P006 提出校准互补集成方法，在 NTIRE 2026 竞赛中实现零样本泛化（zero-shot generalization），直接验证其跨数据集鲁棒性（P006-generalization）。",
+        "P001 和 P015 均基于 CLIP 架构，分别通过对比学习/异常检测（P001-generalization）与参数高效微调+球面正则化（P015-generalization）提升跨数据集检测性能。"
+      ],
+      "evidencePaperIds": [
+        "P003",
+        "P007",
+        "P038",
+        "P001",
+        "P005",
+        "P006",
+        "P007",
+        "P015"
+      ],
+      "evidenceSections": [
+        "generalization",
+        "spatialFrequency",
+        "experiment"
+      ],
+      "limitations": "当前证据主要来自摘要和章节片段，仍需阅读全文确认具体跨数据集实验配置（如源/目标数据集划分、评估指标等）。",
+      "suggestedFollowUpQuestions": [
+        "哪些论文做了跨数据集泛化实验？",
+        "这些方法是否包含消融实验？"
+      ]
+    },
+    {
+      "name": "消融实验",
+      "query": "哪些论文包含消融实验，它们验证了什么模块？",
+      "success": true,
+      "latencyMs": 21231,
+      "fallbackType": "none",
+      "model": "qwen-plus",
+      "matchedCount": 8,
+      "answerPreview": "包含消融实验的论文有P001、P002、P005、P006、P007和P008。P001（ablation节）对BenchIT微调策略在LLaVA-NeXT和Qwen2模型上进行了消融，验证了指令微调对视频深伪检测任务中推理能力的提升（P001-ablation）。P002在实验部分明确提及开展消融研究，用于评估其多域协同表征与双持续学习框架各组件的有效性（P002-ablation）。P005系统分析了RGB分支与频率分支的独立贡献，验证了双模态（像素域与频域）模块的互补性（P005-ablation）。P006通过消融验证了其校准互补集成架构中空间注意力机制的稳定性（P006-ablation）。P007通过图8展示了不同组件对时序伪影检测性能的贡献，聚焦于3D CNN捕获的眨眼节律与微表情时序异常（P007-ablation）。P008虽提及鲁棒性分析，但证据未明确说明是否为严格意义上的模块级消融（P008-ablation）。",
+      "keyFindings": [
+        "P001和P002明确将消融实验作为核心验证手段，分别聚焦于VLM指令微调策略和持续学习框架的模块有效性。",
+        "P005通过分离RGB与频率分支的消融，证实了频域建模对深伪检测的必要性，体现多模态特征解耦验证思路。",
+        "P006与P007的消融分别支撑了空间注意力校准机制和3D时序建模组件的设计合理性，前者强调鲁棒性，后者强调动态伪影定位能力。"
+      ],
+      "evidencePaperIds": [
+        "P001",
+        "P001",
+        "P002",
+        "P005",
+        "P006",
+        "P006",
+        "P007",
+        "P008"
+      ],
+      "evidenceSections": [
+        "experiment",
+        "ablation"
+      ],
+      "limitations": "P008仅提及鲁棒性分析，未明确说明是否为模块级消融；P006和P007未提供具体消融配置细节；当前证据未覆盖所有论文的完整消融设置。",
+      "suggestedFollowUpQuestions": [
+        "P005中频率分支具体包含哪些子模块？其消融是否包含低频/高频分量单独测试？",
+        "P006的校准互补集成中，各子流（如空间/频域/时序流）是否分别进行了消融？",
+        "哪些论文的消融实验涉及跨数据集泛化能力验证？"
+      ]
+    }
+  ]
+}
